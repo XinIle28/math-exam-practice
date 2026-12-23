@@ -152,7 +152,7 @@ function finish(){
 }
 const pick=ids=>ids.map(id=>all.find(x=>x.id===id)).filter(Boolean);
 $('exams').replaceChildren(...window.EXAMS.map(e=>{const b=button(`${e.title}（${e.ids.length} 題，${e.minutes} 分鐘）`,()=>start(pick(e.ids),e.minutes,e.scoring,e.year||115,e.title));b.className='exam-card';return b}));
-$('random').onclick=()=>start(shuffle(all).slice(0,10),0,'',115,'隨機出題 10 題');
+$('random').onclick=()=>start(shuffle(all.filter(x=>x.type!=='written')).slice(0,10),0,'',115,'隨機出題 10 題');
 $('resume').onclick=()=>{const p=loadProgress();if(p)start(pick(p.ids),p.minutes,p.mode,p.year,p.title,p)};
 $('redo').onclick=()=>start(pick(load()),0,'',115,'錯題本練習');
 $('clear').onclick=()=>{keep([]);$('msg').textContent='錯題本已清除。'};
