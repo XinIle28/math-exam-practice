@@ -33,4 +33,7 @@ var pressTimer;
 mascot.addEventListener('pointerdown',function(){pressTimer=setTimeout(function(){if(!moved){mascot.style.display='none';countEl.style.display='none';showBtn.style.display='block';}},600);});
 ['pointerup','pointercancel'].forEach(function(ev){mascot.addEventListener(ev,function(){clearTimeout(pressTimer);});});
 showBtn.addEventListener('click',function(){mascot.style.display='block';showBtn.style.display='none';});
+
+// 作答時自動隱藏狐狸，交卷回首頁再出現
+setInterval(function(){var menu=document.getElementById('menu');if(!menu)return;var inExam=menu.hidden;mascot.style.visibility=inExam?'hidden':'visible';if(inExam)countEl.style.display='none';},500);
 })();
